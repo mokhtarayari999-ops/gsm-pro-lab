@@ -22,14 +22,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies
-        run: npm install
-
-      - name: Generate Android Native Project
-        run: npx expo prebuild --platform android --no-install
-
-      - name: Build Android APK
+      - name: Install and Build APK
         run: |
+          npm install
+          npx cap init "GSM Pro Lab" "com.gsmpro.lab" --web-dir www
+          npx cap add android
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
