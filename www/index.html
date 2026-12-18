@@ -1,126 +1,107 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>GSM Pro Lab</title>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
-    body { margin: 0; background: #121212; color: #fff; padding-bottom: 85px; }
-    .topbar { background: #0D0D0D; padding: 14px 16px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-    .topbar h1 { margin: 0; font-size: 18px; color: #00E676; }
-    .topbar span { font-size: 12px; color: #888; }
-    .container { padding: 16px; }
-    .title { font-size: 20px; font-weight: bold; margin-bottom: 6px; }
-    .sub { font-size: 13px; color: #aaa; margin-bottom: 16px; }
-    .card { background: #1E1E1E; padding: 15px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #2C2C2C; }
-    .menu-card { display: flex; justify-content: space-between; align-items: center; cursor: pointer; border-right: 4px solid #00E676; font-weight: bold; }
-    .step-card { border-right: 4px solid #00E676; }
-    .badge { background: #00E67622; color: #00E676; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; display: inline-block; margin-bottom: 6px; }
-    .action { color: #FFD54F; font-size: 14px; margin: 6px 0; }
-    .reading { background: #262626; padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 13px; line-height: 1.5; }
-    .r-val { color: #4FC3F7; font-weight: bold; display: block; margin-bottom: 3px; }
-    input { width: 100%; background: #1E1E1E; color: #fff; padding: 12px; border-radius: 10px; border: 1px solid #333; margin-bottom: 12px; font-size: 15px; }
-    .btn { width: 100%; background: #00E676; color: #000; border: none; padding: 13px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
-    .btn-sec { background: #2C2C2C; color: #FF8A65; }
-    .row { display: flex; gap: 6px; margin-bottom: 12px; }
-    .tab-type { flex: 1; background: #1E1E1E; color: #fff; border: 1px solid #333; padding: 10px 4px; border-radius: 8px; font-size: 12px; font-weight: bold; }
-    .tab-type.active { background: #00E676; color: #000; border-color: #00E676; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0D0D0D; border-top: 1px solid #222; display: flex; padding: 8px 0; z-index: 20; }
-    .nav-item { flex: 1; text-align: center; color: #888; font-size: 11px; cursor: pointer; }
-    .nav-item.active { color: #00E676; font-weight: bold; }
-    .nav-icon { font-size: 20px; display: block; }
-    .hidden { display: none; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>GSM Pro Lab</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#121212;color:#fff;padding-bottom:80px}
+.top{background:#0D0D0D;padding:14px 16px;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:18px;color:#00E676}.top span{font-size:12px;color:#888}.box{padding:16px}
+.ttl{font-size:20px;font-weight:bold;margin-bottom:6px}.sub{font-size:13px;color:#aaa;margin-bottom:14px}
+.crd{background:#1E1E1E;padding:15px;border-radius:12px;margin-bottom:12px;border:1px solid #2C2C2C}
+.m-crd{display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-right:4px solid #00E676;font-weight:bold}
+.s-crd{border-right:4px solid #00E676}.bdg{background:#00E67622;color:#00E676;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:bold;display:inline-block;margin-bottom:6px}
+.act{color:#FFD54F;font-size:14px;margin:6px 0}.rd{background:#262626;padding:10px;border-radius:8px;margin-top:8px;font-size:13px;line-height:1.5}
+.rv{color:#4FC3F7;font-weight:bold;display:block;margin-bottom:3px}
+input{width:100%;background:#1E1E1E;color:#fff;padding:12px;border-radius:10px;border:1px solid #333;margin-bottom:12px;font-size:15px}
+.btn{width:100%;background:#00E676;color:#000;border:none;padding:13px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-bottom:10px}
+.btn2{background:#2C2C2C;color:#FF8A65}.row{display:flex;gap:6px;margin-bottom:12px}
+.t-btn{flex:1;background:#1E1E1E;color:#fff;border:1px solid #333;padding:10px 4px;border-radius:8px;font-size:12px;font-weight:bold}
+.t-btn.on{background:#00E676;color:#000;border-color:#00E676}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0D0D0D;border-top:1px solid #222;display:flex;padding:8px 0;z-index:20}
+.ni{flex:1;text-align:center;color:#888;font-size:11px;cursor:pointer}.ni.on{color:#00E676;font-weight:bold}.nic{font-size:20px;display:block}.hid{display:none}
+</style>
 </head>
 <body>
+<div class="top"><h1>GSM PRO LAB ⚡</h1><span>مساعد الصيانة والهاردوير</span></div>
 
-<div class="topbar">
-  <h1>GSM PRO LAB ⚡</h1>
-  <span>مساعد الصيانة والهاردوير</span>
-</div>
-
-<!-- 1. المشخص -->
-<div id="sec-wizard" class="container">
+<div id="sec-wizard" class="box">
   <div id="w-menu">
-    <div class="title">مشخص الأعطال الذكي</div>
-    <div class="sub">اضغط على العطل لعرض خطوات القياس والحل:</div>
-    <div class="card menu-card" onclick="showW('w1')"><span>⚡ الهاتف ميت تماماً (Dead / No Power)</span><span style="color:#00E676">◀</span></div>
-    <div class="card menu-card" onclick="showW('w2')"><span>🔋 مشاكل الشحن (No / Fake Charging)</span><span style="color:#00E676">◀</span></div>
-    <div class="card menu-card" onclick="showW('w3')"><span>💡 شاشة سوداء / غياب الإضاءة</span><span style="color:#00E676">◀</span></div>
-    <div class="card menu-card" onclick="showW('w4')"><span>📶 لا توجد خدمة / ضياع البيسباند</span><span style="color:#00E676">◀</span></div>
+    <div class="ttl">مشخص الأعطال الذكي</div><div class="sub">اضغط على العطل لعرض خطوات القياس والحل:</div>
+    <div class="crd m-crd" onclick="showW('w1')"><span>⚡ الهاتف ميت تماماً (Dead / No Power)</span><span style="color:#00E676">◀</span></div>
+    <div class="crd m-crd" onclick="showW('w2')"><span>🔋 مشاكل الشحن (No / Fake Charging)</span><span style="color:#00E676">◀</span></div>
+    <div class="crd m-crd" onclick="showW('w3')"><span>💡 شاشة سوداء / غياب الإضاءة</span><span style="color:#00E676">◀</span></div>
+    <div class="crd m-crd" onclick="showW('w4')"><span>📶 لا توجد خدمة / ضياع البيسباند</span><span style="color:#00E676">◀</span></div>
   </div>
-
-  <div id="w1" class="hidden">
-    <div style="color:#00E676; font-weight:bold; margin-bottom:14px;" onclick="backW()">➡️ رجوع للقائمة</div>
-    <div class="card step-card"><div class="badge">الخطوة 1</div><div><b>فحص السحب قبل الضغط على الباور</b></div><div class="action">🔧 اربط الباور سبلاي على 4.2V بدون ضغط زر التشغيل:</div>
-      <div class="reading"><span class="r-val">📊 0.000A</span>خط VBAT سليم. انتقل للخطوة 2.</div>
-      <div class="reading"><span class="r-val">📊 سحب عالي (+0.5A) وسخونة</span>شورت صريح على VBAT أو VPH_PWR. استعمل الرجينة لكشف المكثف المحروق.</div>
-      <div class="reading"><span class="r-val">📊 سحب خفيف (0.010A - 0.080A)</span>تسريب (Leakage) في خط ثانوي أو تلف آيسي الشحن/الباور.</div>
+  <div id="w1" class="hid">
+    <div style="color:#00E676;font-weight:bold;margin-bottom:14px;cursor:pointer" onclick="backW()">➡️ رجوع للقائمة</div>
+    <div class="crd s-crd"><div class="bdg">الخطوة 1</div><div><b>فحص السحب قبل الضغط على الباور</b></div><div class="act">🔧 اربط الباور سبلاي على 4.2V بدون ضغط زر التشغيل:</div>
+      <div class="rd"><span class="rv">📊 0.000A</span>خط VBAT سليم. انتقل للخطوة 2.</div>
+      <div class="rd"><span class="rv">📊 سحب عالي (+0.5A) وسخونة</span>شورت صريح على VBAT أو VPH_PWR. استعمل الرجينة لكشف المكثف المحروق.</div>
+      <div class="rd"><span class="rv">📊 سحب خفيف (0.010A - 0.080A)</span>تسريب (Leakage) في خط ثانوي أو تلف آيسي الشحن/الباور.</div>
     </div>
-    <div class="card step-card"><div class="badge">الخطوة 2</div><div><b>السحب عند الضغط على الباور</b></div><div class="action">🔧 اضغط زر الباور 3 ثوانٍ وراقب الأمبير:</div>
-      <div class="reading"><span class="r-val">📊 يبقى 0.000A</span>افحص فولتية زر الباور (1.8V-4V). إذا كانت سليمة فالمشكل في آيسي الباور PMIC.</div>
-      <div class="reading"><span class="r-val">📊 يثبت على 0.050A - 0.120A</span>خلل تواصل بين المعالج CPU والذاكرة UFS أو تلف بوت.</div>
-      <div class="reading"><span class="r-val">📊 يرتفع فوق 0.400A ويهبط للصفر</span>شورت في خطوط ما بعد الباور (إضاءة أو واي فاي).</div>
+    <div class="crd s-crd"><div class="bdg">الخطوة 2</div><div><b>السحب عند الضغط على الباور</b></div><div class="act">🔧 اضغط زر الباور 3 ثوانٍ وراقب الأمبير:</div>
+      <div class="rd"><span class="rv">📊 يبقى 0.000A</span>افحص فولتية زر الباور (1.8V-4V). إذا كانت سليمة فالمشكل في آيسي الباور PMIC.</div>
+      <div class="rd"><span class="rv">📊 يثبت على 0.050A - 0.120A</span>خلل تواصل بين المعالج CPU والذاكرة UFS أو تلف بوت.</div>
+      <div class="rd"><span class="rv">📊 يرتفع فوق 0.400A ويهبط للصفر</span>شورت في خطوط ما بعد الباور (إضاءة أو واي فاي).</div>
     </div>
   </div>
-
-  <div id="w2" class="hidden">
-    <div style="color:#00E676; font-weight:bold; margin-bottom:14px;" onclick="backW()">➡️ رجوع للقائمة</div>
-    <div class="card step-card"><div class="badge">فحص USB Tester</div><div class="action">🔧 اربط الشاحن عبر USB Tester:</div>
-      <div class="reading"><span class="r-val">📊 5V / 0.00A</span>افحص كونيكتور الشحن، الفلاتة، وخط VBUS_IN.</div>
-      <div class="reading"><span class="r-val">📊 5V / 0.45A (شحن وهمي)</span>خلل في خطوط البيانات D+/D- أو CC1/CC2.</div>
-      <div class="reading"><span class="r-val">📊 5V / 1.5A والنسبة ثابتة</span>خلل في مسار BAT_ID / BAT_THERM أو آيسي الشحن.</div>
+  <div id="w2" class="hid">
+    <div style="color:#00E676;font-weight:bold;margin-bottom:14px;cursor:pointer" onclick="backW()">➡️ رجوع للقائمة</div>
+    <div class="crd s-crd"><div class="bdg">فحص USB Tester</div><div class="act">🔧 اربط الشاحن عبر USB Tester:</div>
+      <div class="rd"><span class="rv">📊 5V / 0.00A</span>افحص كونيكتور الشحن، الفلاتة، وخط VBUS_IN.</div>
+      <div class="rd"><span class="rv">📊 5V / 0.45A (شحن وهمي)</span>خلل في خطوط البيانات D+/D- أو CC1/CC2.</div>
+      <div class="rd"><span class="rv">📊 5V / 1.5A والنسبة ثابتة</span>خلل في مسار BAT_ID / BAT_THERM أو آيسي الشحن.</div>
     </div>
   </div>
-
-  <div id="w3" class="hidden">
-    <div style="color:#00E676; font-weight:bold; margin-bottom:14px;" onclick="backW()">➡️ رجوع للقائمة</div>
-    <div class="card step-card"><div class="badge">فحص الإضاءة والبيانات</div><div class="action">🔧 سلط ضوء قوي بزاوية على الشاشة:</div>
-      <div class="reading"><span class="r-val">📊 توجد صورة بدون إضاءة</span>المشكل في دائرة الإضاءة: افحص الدايود، ملف الرفع Boost Coil، وفولتية LED_A (15V-28V).</div>
-      <div class="reading"><span class="r-val">📊 لا صورة ولا إضاءة</span>افحص خطوط MIPI وفولتيات الشاشة VSN (-5V) و VSP (+5V).</div>
+  <div id="w3" class="hid">
+    <div style="color:#00E676;font-weight:bold;margin-bottom:14px;cursor:pointer" onclick="backW()">➡️ رجوع للقائمة</div>
+    <div class="crd s-crd"><div class="bdg">فحص الإضاءة والبيانات</div><div class="act">🔧 سلط ضوء قوي بزاوية على الشاشة:</div>
+      <div class="rd"><span class="rv">📊 توجد صورة بدون إضاءة</span>المشكل في دائرة الإضاءة: افحص الدايود، ملف الرفع Boost Coil، وفولتية LED_A (15V-28V).</div>
+      <div class="rd"><span class="rv">📊 لا صورة ولا إضاءة</span>افحص خطوط MIPI وفولتيات الشاشة VSN (-5V) و VSP (+5V).</div>
     </div>
   </div>
-
-  <div id="w4" class="hidden">
-    <div style="color:#00E676; font-weight:bold; margin-bottom:14px;" onclick="backW()">➡️ رجوع للقائمة</div>
-    <div class="card step-card"><div class="badge">فحص الشبكة</div><div class="action">🔧 اطلب *#06# للتحقق من IMEI:</div>
-      <div class="reading"><span class="r-val">📊 IMEI مختفي / Baseband Unknown</span>خلل في تغذية مودم الشبكة أو فصل لحام تحت المعالج/البيسباند.</div>
-      <div class="reading"><span class="r-val">📊 IMEI سليم و"لا توجد خدمة"</span>تأكد من سلك الهوائي ثم افحص مضخم الإشارة PA وخط RFFE.</div>
+  <div id="w4" class="hid">
+    <div style="color:#00E676;font-weight:bold;margin-bottom:14px;cursor:pointer" onclick="backW()">➡️ رجوع للقائمة</div>
+    <div class="crd s-crd"><div class="bdg">فحص الشبكة</div><div class="act">🔧 اطلب *#06# للتحقق من IMEI:</div>
+      <div class="rd"><span class="rv">📊 IMEI مختفي / Baseband Unknown</span>خلل في تغذية مودم الشبكة أو فصل لحام تحت المعالج/البيسباند.</div>
+      <div class="rd"><span class="rv">📊 IMEI سليم و"لا توجد خدمة"</span>تأكد من سلك الهوائي ثم افحص مضخم الإشارة PA وخط RFFE.</div>
     </div>
   </div>
 </div>
 
-<!-- 2. أعطال شائعة -->
-<div id="sec-faults" class="container hidden">
-  <div class="title">أعطال الهاردوير الشائعة</div>
-  <input type="text" id="f-in" placeholder="ابحث بالموديل (iPhone, A51, Poco, Redmi)..." onkeyup="filterF()" />
-  <div id="f-box">
-    <div class="card f-item" style="border-right:4px solid #29B6F6"><b>iPhone 11 / 12 / 13</b><div style="color:#FF8A65">⚠️ لا يشحن / استنزاف بطارية</div><div style="color:#FFD54F">🔍 القطعة: Hydra IC (U3300)</div><div>✅ الحل: فحص ممانعة خطوط Hydra وتغيير الآيسي.</div></div>
-    <div class="card f-item" style="border-right:4px solid #29B6F6"><b>iPhone X / XS / 11 Pro</b><div style="color:#FF8A65">⚠️ ميت فجأة (شورت VDD_MAIN)</div><div style="color:#FFD54F">🔍 القطعة: مكثفات الطبقات Interposer</div><div>✅ الحل: فصل البوردتين وحقن 1.5V/2A لكشف المكثف المحروق.</div></div>
-    <div class="card f-item" style="border-right:4px solid #29B6F6"><b>Samsung A51 / A71 / M31</b><div style="color:#FF8A65">⚠️ توقف على الشعار أو ميت تماماً</div><div style="color:#FFD54F">🔍 القطعة: Exynos 9611 CPU + RAM</div><div>✅ الحل: رفع المعالج والرام وإعادة الشبلنة (Reballing).</div></div>
-    <div class="card f-item" style="border-right:4px solid #29B6F6"><b>Samsung A12 / A32 / A52</b><div style="color:#FF8A65">⚠️ غياب الإضاءة بعد الماء</div><div style="color:#FFD54F">🔍 القطعة: Backlight IC + مسار LED_A</div><div>✅ الحل: تعويض مسار الأنود المتآكل في كونيكتور الشاشة وتغيير الدايود.</div></div>
-    <div class="card f-item" style="border-right:4px solid #29B6F6"><b>Xiaomi Poco X3 Pro / Note 10 Pro</b><div style="color:#FF8A65">⚠️ ميت أو شاشة رمادية مع ريستارت</div><div style="color:#FFD54F">🔍 القطعة: Snapdragon CPU + RAM</div><div>✅ الحل: إعادة شبلنة المعالج والرام (CPU Reballing).</div></div>
-    <div class="card f-item" style="border-right:4px solid #29B6F6"><b>Oppo / Realme A53 / A74 / C21</b><div style="color:#FF8A65">⚠️ تحذير حرارة البطارية عند الشحن</div><div style="color:#FFD54F">🔍 القطعة: مقاومة BAT_THERM (NTC)</div><div>✅ الحل: تغيير المقاومة الحرارية (10K أو 47K) بجانب كونيكتور البطارية.</div></div>
+<div id="sec-faults" class="box hid">
+  <div class="ttl">أعطال الهاردوير الشائعة</div>
+  <input type="text" id="f-in" placeholder="ابحث بالموديل (iPhone, A51, Poco, Redmi)..." onkeyup="filterF()">
+  <div>
+    <div class="crd f-item" style="border-right:4px solid #29B6F6"><b>iPhone 11 / 12 / 13</b><div style="color:#FF8A65">⚠️ لا يشحن / استنزاف بطارية</div><div style="color:#FFD54F">🔍 القطعة: Hydra IC (U3300)</div><div>✅ الحل: فحص ممانعة خطوط Hydra وتغيير الآيسي.</div></div>
+    <div class="crd f-item" style="border-right:4px solid #29B6F6"><b>iPhone X / XS / 11 Pro</b><div style="color:#FF8A65">⚠️ ميت فجأة (شورت VDD_MAIN)</div><div style="color:#FFD54F">🔍 القطعة: مكثفات الطبقات Interposer</div><div>✅ الحل: فصل البوردتين وحقن 1.5V/2A لكشف المكثف المحروق.</div></div>
+    <div class="crd f-item" style="border-right:4px solid #29B6F6"><b>Samsung A51 / A71 / M31</b><div style="color:#FF8A65">⚠️ توقف على الشعار أو ميت تماماً</div><div style="color:#FFD54F">🔍 القطعة: Exynos 9611 CPU + RAM</div><div>✅ الحل: رفع المعالج والرام وإعادة الشبلنة (Reballing).</div></div>
+    <div class="crd f-item" style="border-right:4px solid #29B6F6"><b>Samsung A12 / A32 / A52</b><div style="color:#FF8A65">⚠️ غياب الإضاءة بعد الماء</div><div style="color:#FFD54F">🔍 القطعة: Backlight IC + مسار LED_A</div><div>✅ الحل: تعويض مسار الأنود المتآكل في كونيكتور الشاشة وتغيير الدايود.</div></div>
+    <div class="crd f-item" style="border-right:4px solid #29B6F6"><b>Xiaomi Poco X3 Pro / Note 10 Pro</b><div style="color:#FF8A65">⚠️ ميت أو شاشة رمادية مع ريستارت</div><div style="color:#FFD54F">🔍 القطعة: Snapdragon CPU + RAM</div><div>✅ الحل: إعادة شبلنة المعالج والرام (CPU Reballing).</div></div>
+    <div class="crd f-item" style="border-right:4px solid #29B6F6"><b>Oppo / Realme A53 / A74 / C21</b><div style="color:#FF8A65">⚠️ تحذير حرارة البطارية عند الشحن</div><div style="color:#FFD54F">🔍 القطعة: مقاومة BAT_THERM (NTC)</div><div>✅ الحل: تغيير المقاومة الحرارية (10K أو 47K) بجانب كونيكتور البطارية.</div></div>
   </div>
 </div>
 
-<!-- 3. الملتيميتر -->
-<div id="sec-meter" class="container hidden">
-  <div class="title">محلل قراءات الملتيميتر (دايود)</div>
-  <div class="sub">الأحمر على الأرضي (GND) والأسود على النقطة:</div>
+<div id="sec-meter" class="box hid">
+  <div class="ttl">محلل قراءات الملتيميتر (دايود)</div><div class="sub">الأحمر على الأرضي (GND) والأسود على النقطة:</div>
   <div class="row">
-    <button class="tab-type active" id="t-data" onclick="setL('data')">بيانات / شاشة</button>
-    <button class="tab-type" id="t-power" onclick="setL('power')">تغذية VBAT</button>
-    <button class="tab-type" id="t-cpu" onclick="setL('cpu')">معالج Buck</button>
+    <button class="t-btn on" id="t-data" onclick="setL('data')">بيانات / شاشة</button>
+    <button class="t-btn" id="t-power" onclick="setL('power')">تغذية VBAT</button>
+    <button class="t-btn" id="t-cpu" onclick="setL('cpu')">معالج Buck</button>
   </div>
-  <input type="number" step="0.001" id="m-val" placeholder="أدخل القراءة (مثال: 0.420 أو 0.003)" />
+  <input type="number" step="0.001" id="m-val" placeholder="أدخل القراءة (مثال: 0.420 أو 0.003)">
   <button class="btn" onclick="calcM()">تحليل القراءة</button>
-  <button class="btn btn-sec" onclick="calcOL()">القراءة ظهرت OL</button>
+  <button class="btn btn2" onclick="calcOL()">القراءة ظهرت OL</button>
   <div id="m-res"></div>
 </div>
 
-<!-- 4. المخططات -->
-<div id="sec-schem" class="container hidden">
-  <div class="title">دليل قراءة المخططات (SMD)</div>
-  
+<div id="sec-schem" class="box hid">
+  <div class="ttl">دليل قراءة المخططات (SMD)</div>
+  <div class="crd"><b>C - المكثف (Capacitor)</b><div style="color:#ccc;font-size:13px;margin-top:4px">يركب على التوازي. بوضع الجرس يعطي صوت من جهة واحدة فقط. إذا أعطى جرس من الجهتين فهو تالف (Short).</div></div>
+  <div class="crd"><b>R - المقاومة (Resistor)</b><div style="color:#ccc;font-size:13px;margin-top:4px">تركب على التوالي. تقاس بوضع الأوم وتُقارن بالمخطط. إذا أعطت OL يجب تعويضها بنفس القيمة.</div></div>
+  <div class="crd"><b>L - الملف (Coil / Bobine)</b><div style="color:#ccc;font-size:13px;margin-top:4px">يركب على التوالي. يعطي جرس من الطرفين. إذا لم يعطِ جرس فهو مقطوع (لا تعمل Jumper لملف الرفع).</div></div>
+  <div class="crd"><b>D - الدايود (Diode)</b><div style="color:#ccc;font-size:13px;margin-top:4px">يمرر التيار في اتجاه واحد (الخط الأبيض = الكاثود). يعطي 0.150-0.600 في اتجاه و OL في المعاكس.</div></div>
+  <div class="crd"><b>FL / FB - الفلتر / الفيوز</b><div style="color:#ccc;font-size:13px;margin-top:4px">يركب على التوالي لحماية مسارات الشاشة والكاميرا. يعطي جرس من الطرفين ويمكن عمل Jumper مكانه.</div></div>
+</div>
+
+                                                                                                  
