@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GSM Pro Lab</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #121212; color: #fff; padding-bottom: 75px; }
+    .topbar { background: #0D0D0D; padding: 14px 16px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    .topbar h1 { margin: 0; font-size: 18px; color: #00E676; }
+    .topbar span { font-size: 12px; color: #888; }
+    .container { padding: 16px; }
+    .title { font-size: 20px; font-weight: bold; margin-bottom: 6px; }
+    .sub { font-size: 13px; color: #aaa; margin-bottom: 16px; }
+    .card { background: #1E1E1E; padding: 16px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #2C2C2C; }
+    .menu-card { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .step-card { border-right: 4px solid #00E676; }
+    .badge { background: #00E67622; color: #00E676; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; display: inline-block; margin-bottom: 8px; }
+    .action { color: #FFD54F; font-size: 14px; margin: 8px 0; }
+    .reading { background: #262626; padding: 10px; border-radius: 8px; margin-top: 8px; }
+    .reading-val { color: #4FC3F7; font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+    .reading-desc { color: #E0E0E0; font-size: 13px; line-height: 1.5; }
+    input { width: 100%; background: #1E1E1E; color: #fff; padding: 12px; border-radius: 10px; border: 1px solid #333; margin-bottom: 14px; font-size: 15px; }
+    .btn { width: 100%; background: #00E676; color: #000; border: none; padding: 14px; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-bottom: 10px; }
+    .btn-sec { background: #2C2C2C; color: #FF8A65; }
+    .row { display: flex; gap: 6px; margin-bottom: 14px; }
+    .tab-type { flex: 1; background: #1E1E1E; color: #fff; border: 1px solid #333; padding: 10px 6px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .tab-type.active { background: #00E676; color: #000; border-color: #00E676; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0D0D0D; border-top: 1px solid #222; display: flex; padding: 8px 0; }
+    .nav-item { flex: 1; text-align: center; color: #888; font-size: 11px; cursor: pointer; }
+    .nav-item.active { color: #00E676; font-weight: bold; }
+    .nav-icon { font-size: 20px; display: block; margin-bottom: 2px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>GSM PRO LAB ⚡</h1>
+  <span>مساعد الصيانة والهاردوير</span>
+</div>
+
+<!-- 1. المشخص الذكي -->
+<div id="sec-wizard" class="container">
+  <div id="wizard-menu">
+    <div class="title">مشخص الأعطال الذكي</div>
+    <div class="sub">اختر العطل لبدء تتبع المسارات والقياسات خطوة بخطوة:</div>
+    <div id="wizard-list"></div>
+  </div>
+  <div id="wizard-detail" class="hidden">
+    <div style="color:#00E676; font-weight:bold; margin-bottom:14px; cursor:pointer;" onclick="closeWizard()">➡️ الرجوع لقائمة الأعطال</div>
+    <div id="wizard-content"></div>
+  </div>
+</div>
+
+<!-- 2. أعطال شائعة -->
+<div id="sec-faults" class="container hidden">
+  <div class="title">قاعدة الأعطال الشائعة (Hardware Solutions)</div>
+  <input type="text" id="fault-search" placeholder="ابحث بالموديل (مثال: iPhone 11, A51, Poco)..." oninput="renderFaults()" />
+  <div id="faults-list"></div>
+</div>
+
+<!-- 3. محلل الملتيميتر -->
+<div id="sec-meter" class="container hidden">
+  <div class="title">محلل قراءات الملتيميتر (وضع الدايود)</div>
+  <div class="sub">ضع المجس الأحمر على الأرضي (GND) والأسود على النقطة المراد فحصها:</div>
+  <div class="row">
+    <button class="tab-type active" id="t-data" onclick="setLine('data')">بيانات / شاشة</button>
+    <button class="tab-type" id="t-power" onclick="setLine('power')">تغذية VBAT</button>
+    <button class="tab-type" id="t-cpu" onclick="setLine('cpu')">معالج Buck</button>
+  </div>
+  <input type="number" step="0.001" id="meter-val" placeholder="أدخل القراءة (مثال: 0.420 أو 0.003)" />
+  <button class="btn" onclick="checkMeter()">تحليل القراءة الآن</button>
+  <button class="btn btn-sec" onclick="showOL()">القراءة ظهرت OL (ما لا نهاية)</button>
+  <div id="meter-res"></div>
+</div>
+
+<!-- 4. دليل المخططات -->
+<div id="sec-schem" class="container hidden">
+  <div class="title">دليل قراءة المخططات والقطع (SMD)</div>
+  <div class="sub">مرجع سريع للتعرف على رموز المخطط وطريقة فحص كل قطعة:</div>
+  <div id="schem-list"></div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="switchTab('wizard', this)"><span class="nav-icon">⚡</span>المشخص</div>
+  <div class="nav-item" onclick="switchTab('faults', this)"><span class="nav-icon">🔧</span>أعطال شائعة</div>
+  <div class="nav-item" onclick="switchTab('meter', this)"><span class="nav-icon">📊</span>الملتيميتر</div>
+  <div class="nav-item" onclick="switchTab('schem', this)"><span class="nav-icon">📐</span>المخططات</div>
+</div>
+
+<script>
+const TREES = [
+  {
+    title: "الهاتف ميت تماماً (Dead / No Power)",
+    steps: [
+      { step: 1, title: "فحص السحب قبل الضغط على الباور", action: "اربط الهاتف بالـ Power Supply على 4.2V بدون الضغط على زر التشغيل.", readings: [
+        { val: "0.000A", desc: "الخط الرئيسي VBAT سليم (لا يوجد شورت صريح). انتقل للخطوة 2." },
+        { val: "سحب عالي (أكثر من 0.5A) مع سخونة", desc: "شورت صريح على خط VBAT أو VPH_PWR. استعمل التبخير بالرجينة لتحديد المكثف المحروق." },
+        { val: "سحب خفيف (0.010A - 0.080A)", desc: "تسريب (Leakage) في أحد خطوط الإمداد الثانوية أو تلف في آيسي الشحن/الباور." }
+      ]},
+      { step: 2, title: "فحص السحب عند الضغط على زر الباور", action: "اضغط على زر الباور لمدة 3 ثوانٍ وراقب مؤشر الأمبير.", readings: [
+        { val: "يبقى 0.000A", desc: "تأكد من فولتية زر الباور (1.8V أو 4V). إذا كانت موجودة، فالمشكل في آيسي الباور (PMIC)." },
+        { val: "يرتفع إلى 0.050A - 0.120A ويثبت", desc: "خلل في التواصل بين المعالج (CPU) والذاكرة (RAM/UFS) أو تلف في البوت." },
+        { val: "يرتفع فوق 0.400A وينزل فجأة للصفر", desc: "شورت في خطوط تغذية ما بعد الباور (Secondary Short) مثل الإضاءة أو الواي فاي." }
+      ]}
+    ]
+  },
+  {
+    title: "مشاكل الشحن (No Charging / Fake Charging)",
+    steps: [
+      { step: 1, title: "فحص USB Tester", action: "اربط الهاتف بالشاحن عبر USB Tester ولاحظ الفولت والأمبير.", readings: [
+        { val: "5V / 0.00A", desc: "فولتية VBUS واصلة للتيستر ولا تدخل الهاتف. افحص كونيكتور الشحن والفلاتة وخط VBUS_IN." },
+        { val: "5V / 0.45A (شحن وهمي أو بطيء)", desc: "خلل في خطوط البيانات (D+ / D-) أو خط CC1/CC2 في Type-C." },
+        { val: "5V / 1.5A لكن النسبة لا تزيد", desc: "خلل في خط التعرف على البطارية (BAT_ID / BAT_THERM) أو آيسي الشحن." }
+      ]}
+    ]
+  },
+  {
+    title: "شاشة سوداء / غياب الإضاءة (No Backlight)",
+    steps: [
+      { step: 1, title: "التمييز بين غياب البيانات وغياب الإضاءة", action: "سلط ضوءاً قوياً بزاوية على الشاشة بعد تشغيل الهاتف.", readings: [
+        { val: "تظهر الصورة في الخلفية بدون إضاءة", desc: "المشكل في دائرة الإضاءة: افحص دايود الإضاءة، ملف الرفع (Boost Coil)، وآيسي الإضاءة (فولتية LED_A من 15V إلى 28V)." },
+        { val: "لا توجد صورة ولا إضاءة", desc: "المشكل في خطوط البيانات (MIPI) أو تغذية الشاشة (VSN -5V / VSP +5V)." }
+      ]}
+    ]
+  },
+  {
+    title: "لا توجد خدمة / ضياع البيسباند (No Service)",
+    steps: [
+      { step: 1, title: "فحص IMEI والبيسباند", action: "اطلب الكود *#06# وتحقق من وجود IMEI.", readings: [
+        { val: "لا يظهر IMEI والبيسباند Unknown", desc: "خلل في تغذية مودم الشبكة (Baseband PMIC) أو فصل في لحام المعالج/البيسباند." },
+        { val: "IMEI سليم لكن 'لا توجد خدمة'", desc: "تأكد من سلك الهوائي، ثم افحص تغذية مضخم الإشارة (PA) وخط RFFE." }
+      ]}
+    ]
+  }
+];
+
+const FAULTS = [
+  { brand: "iPhone", model: "iPhone 11 / 12 / 13", fault: "لا يشحن أو يستنزف البطارية", ic: "Hydra IC (U3300)", sol: "فحص ممانعة خطوط الـ Hydra وتغيير الآيسي مع الانتباه لحرارة المعالج." },
+  { brand: "iPhone", model: "iPhone X / XS / 11 Pro", fault: "ميت فجأة (شورت VDD_MAIN)", ic: "مكثفات الطبقات (Interposer)", sol: "فصل البوردتين، حقن 1.5V/2A على خط VDD_MAIN وتحديد المكثف المحروق." },
+  { brand: "Samsung", model: "Galaxy A51 / A71 / M31", fault: "توقف على الشعار أو ميت تماماً", ic: "المعالج والرام (Exynos 9611)", sol: "رفع المعالج والرام، تنظيفهما، وإعادة الشبلنة (CPU Reballing)." },
+  { brand: "Samsung", model: "Galaxy A12 / A32 / A52", fault: "غياب الإضاءة بعد الماء", ic: "Backlight IC + مسار LED_A", sol: "تعويض مسار الأنود المتآكل في كونيكتور الشاشة بسلك 0.02mm وتغيير الدايود." },
+  { brand: "Xiaomi", model: "Poco X3 Pro / Note 10 Pro", fault: "ميت تماماً أو شاشة بيضاء/رمادية", ic: "CPU (Snapdragon 860 / 732G)", sol: "إعادة شبلنة المعالج والرام (CPU Reballing) هو الحل الجذري." },
+  { brand: "Oppo / Realme", model: "A53 / A74 / C21", fault: "تحذير حرارة البطارية مرتفعة/منخفضة", ic: "مقاومة BAT_THERM (NTC)", sol: "فحص وتغيير المقاومة الحرارية (10K أو 47K) بجانب كونيكتور البطارية." }
+];
+
+const SCHEM = [
+  { sym: "C (Capacitor)", name: "المكثف", desc: "يركب على التوازي (طرف موجب وطرف أرضي).", test: "وضع الجرس: يعطي صوت من جهة واحدة فقط. إذا أعطى جرس من الجهتين فهو تالف (Short)." },
+  { sym: "R (Resistor)", name: "المقاومة", desc: "تركب على التوالي لتحديد التيار.", test: "وضع الأوم: تقيس قيمتها ومقارنتها بالمخطط. إذا أعطت OL يجب تعويضها بنفس القيمة." },
+  { sym: "L (Coil)", name: "الملف (Bobine)", desc: "يركب على التوالي لتمرير التيار أو رفع الفولت.", test: "وضع الجرس: يعطي جرس من الطرفين. إذا لم يعطِ جرس فهو مقطوع ويجب تغييره." },
+  { sym: "D (Diode)", name: "الدايود", desc: "يمرر التيار في اتجاه واحد فقط (به خط أبيض عند الكاثود).", test: "وضع الدايود: يعطي قراءة (0.150V - 0.600V) في اتجاه و OL في الاتجاه المعاكس." },
+    
