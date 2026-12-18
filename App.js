@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { SafeAreaView, View, Text, TouchableOpacity, StyleSheet, StatusBar } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 
 import DiagnosticWizard from './src/screens/DiagnosticWizard';
 import CommonFaultsDB from './src/screens/CommonFaultsDB';
@@ -21,10 +20,10 @@ export default function App() {
   };
 
   const tabs = [
-    { id: 'wizard', label: 'المشخص', icon: 'pulse' },
-    { id: 'faults', label: 'أعطال شائعة', icon: 'hardware-chip' },
-    { id: 'meter', label: 'الملتيميتر', icon: 'speedometer' },
-    { id: 'schematics', label: 'المخططات', icon: 'git-network' }
+    { id: 'wizard', label: 'المشخص', symbol: '⚡' },
+    { id: 'faults', label: 'أعطال شائعة', symbol: '🔧' },
+    { id: 'meter', label: 'الملتيميتر', symbol: '📊' },
+    { id: 'schematics', label: 'المخططات', symbol: '📐' }
   ];
 
   return (
@@ -46,7 +45,7 @@ export default function App() {
               style={styles.navItem}
               onPress={() => setActiveTab(tab.id)}
             >
-              <Ionicons name={tab.icon} size={24} color={isActive ? '#00E676' : '#888'} />
+              <Text style={styles.navSymbol}>{tab.symbol}</Text>
               <Text style={[styles.navText, isActive && styles.navTextActive]}>{tab.label}</Text>
             </TouchableOpacity>
           );
@@ -71,7 +70,8 @@ const styles = StyleSheet.create({
     borderTopWidth: 1, borderTopColor: '#222'
   },
   navItem: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  navSymbol: { fontSize: 20 },
   navText: { color: '#888', fontSize: 11, marginTop: 4 },
   navTextActive: { color: '#00E676', fontWeight: 'bold' }
 });
-        
+    
