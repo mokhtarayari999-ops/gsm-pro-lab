@@ -1,36 +1,37 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>GSM Pro Lab</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>GSM Pro Lab MAX</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#121212;color:#fff;padding-bottom:80px}
-.top{background:#0D0D0D;padding:14px 16px;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.top h1{margin:0;font-size:18px;color:#00E676}.top span{font-size:12px;color:#888}.box{padding:16px}
-.ttl{font-size:20px;font-weight:bold;margin-bottom:6px}.sub{font-size:13px;color:#aaa;margin-bottom:14px}
-.crd{background:#1E1E1E;padding:15px;border-radius:12px;margin-bottom:12px;border:1px solid #2C2C2C}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:#0F1115;color:#fff;padding-bottom:85px}
+.top{background:#090A0D;padding:14px 16px;border-bottom:1px solid #1E222B;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:18px;color:#00E676}.top span{font-size:11px;background:#00E67622;color:#00E676;padding:3px 8px;border-radius:6px;font-weight:bold}.box{padding:16px}
+.ttl{font-size:20px;font-weight:bold;margin-bottom:6px;color:#fff}.sub{font-size:13px;color:#9AA0A6;margin-bottom:14px}
+.crd{background:#181B22;padding:15px;border-radius:12px;margin-bottom:12px;border:1px solid #262B36}
 .m-crd{display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-right:4px solid #00E676;font-weight:bold}
 .s-crd{border-right:4px solid #00E676}.bdg{background:#00E67622;color:#00E676;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:bold;display:inline-block;margin-bottom:6px}
-.act{color:#FFD54F;font-size:14px;margin:6px 0}.rd{background:#262626;padding:10px;border-radius:8px;margin-top:8px;font-size:13px;line-height:1.5}
+.act{color:#FFD54F;font-size:14px;margin:6px 0;font-weight:600}.rd{background:#21252E;padding:10px;border-radius:8px;margin-top:8px;font-size:13px;line-height:1.6}
 .rv{color:#4FC3F7;font-weight:bold;display:block;margin-bottom:3px}
-input{width:100%;background:#1E1E1E;color:#fff;padding:12px;border-radius:10px;border:1px solid #333;margin-bottom:12px;font-size:15px}
-.btn{width:100%;background:#00E676;color:#000;border:none;padding:13px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;margin-bottom:10px}
-.btn2{background:#2C2C2C;color:#FF8A65}.row{display:flex;gap:6px;margin-bottom:12px}
-.t-btn{flex:1;background:#1E1E1E;color:#fff;border:1px solid #333;padding:10px 4px;border-radius:8px;font-size:12px;font-weight:bold}
+input,select{width:100%;background:#181B22;color:#fff;padding:12px;border-radius:10px;border:1px solid #2E3440;margin-bottom:12px;font-size:15px}
+.btn{width:100%;background:#00E676;color:#000;border:none;padding:13px;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer;margin-bottom:10px}
+.btn2{background:#262B36;color:#FF8A65}.row{display:flex;gap:6px;margin-bottom:12px}
+.t-btn{flex:1;background:#181B22;color:#ccc;border:1px solid #2E3440;padding:10px 4px;border-radius:8px;font-size:12px;font-weight:bold}
 .t-btn.on{background:#00E676;color:#000;border-color:#00E676}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#0D0D0D;border-top:1px solid #222;display:flex;padding:10px 0;z-index:99}
-.ni{flex:1;text-align:center;color:#888;font-size:12px;cursor:pointer}.ni.on{color:#00E676;font-weight:bold}.nic{font-size:20px;display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#090A0D;border-top:1px solid #1E222B;display:flex;padding:10px 0;z-index:99}
+.ni{flex:1;text-align:center;color:#777;font-size:11px;cursor:pointer}.ni.on{color:#00E676;font-weight:bold}.nic{font-size:19px;display:block;margin-bottom:2px}
+.code-box{display:flex;justify-content:space-between;align-items:center;background:#21252E;padding:10px 12px;border-radius:8px;margin-top:6px;font-family:monospace;font-size:14px;color:#00E676}
 </style>
 </head>
 <body>
-<div class="top"><h1>GSM PRO LAB ⚡</h1><span>مساعد الصيانة والهاردوير</span></div>
+<div class="top"><h1>GSM PRO LAB ⚡</h1><span>V2.0 MAX</span></div>
 <div id="main" class="box"></div>
 <div class="nav">
   <div class="ni on" onclick="tab('w',this)"><span class="nic">⚡</span>المشخص</div>
-  <div class="ni" onclick="tab('f',this)"><span class="nic">🔧</span>أعطال شائعة</div>
-  <div class="ni" onclick="tab('m',this)"><span class="nic">📊</span>الملتيميتر</div>
-  <div class="ni" onclick="tab('s',this)"><span class="nic">📐</span>المخططات</div>
+  <div class="ni" onclick="tab('f',this)"><span class="nic">🔧</span>موسوعة الأعطال</div>
+  <div class="ni" onclick="tab('m',this)"><span class="nic">📊</span>المختبر</div>
+  <div class="ni" onclick="tab('s',this)"><span class="nic">📐</span>المخططات والكودات</div>
 </div>
+<script src="db.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
-
