@@ -6,7 +6,7 @@
   <title>GSM Pro Lab</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #121212; color: #fff; padding-bottom: 75px; }
+    body { margin: 0; background: #121212; color: #fff; padding-bottom: 80px; }
     .topbar { background: #0D0D0D; padding: 14px 16px; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
     .topbar h1 { margin: 0; font-size: 18px; color: #00E676; }
     .topbar span { font-size: 12px; color: #888; }
@@ -14,7 +14,7 @@
     .title { font-size: 20px; font-weight: bold; margin-bottom: 6px; }
     .sub { font-size: 13px; color: #aaa; margin-bottom: 16px; }
     .card { background: #1E1E1E; padding: 16px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #2C2C2C; }
-    .menu-card { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .menu-card { display: flex; justify-content: space-between; align-items: center; cursor: pointer; border-right: 4px solid #00E676; }
     .step-card { border-right: 4px solid #00E676; }
     .badge { background: #00E67622; color: #00E676; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; display: inline-block; margin-bottom: 8px; }
     .action { color: #FFD54F; font-size: 14px; margin: 8px 0; }
@@ -27,7 +27,7 @@
     .row { display: flex; gap: 6px; margin-bottom: 14px; }
     .tab-type { flex: 1; background: #1E1E1E; color: #fff; border: 1px solid #333; padding: 10px 6px; border-radius: 8px; font-size: 12px; font-weight: bold; cursor: pointer; }
     .tab-type.active { background: #00E676; color: #000; border-color: #00E676; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0D0D0D; border-top: 1px solid #222; display: flex; padding: 8px 0; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0D0D0D; border-top: 1px solid #222; display: flex; padding: 8px 0; z-index: 20; }
     .nav-item { flex: 1; text-align: center; color: #888; font-size: 11px; cursor: pointer; }
     .nav-item.active { color: #00E676; font-weight: bold; }
     .nav-icon { font-size: 20px; display: block; margin-bottom: 2px; }
@@ -41,7 +41,6 @@
   <span>مساعد الصيانة والهاردوير</span>
 </div>
 
-<!-- 1. المشخص الذكي -->
 <div id="sec-wizard" class="container">
   <div id="wizard-menu">
     <div class="title">مشخص الأعطال الذكي</div>
@@ -49,19 +48,17 @@
     <div id="wizard-list"></div>
   </div>
   <div id="wizard-detail" class="hidden">
-    <div style="color:#00E676; font-weight:bold; margin-bottom:14px; cursor:pointer;" onclick="closeWizard()">➡️ الرجوع لقائمة الأعطال</div>
+    <div style="color:#00E676; font-weight:bold; margin-bottom:14px; cursor:pointer; font-size:15px;" onclick="closeWizard()">➡️ الرجوع لقائمة الأعطال</div>
     <div id="wizard-content"></div>
   </div>
 </div>
 
-<!-- 2. أعطال شائعة -->
 <div id="sec-faults" class="container hidden">
   <div class="title">قاعدة الأعطال الشائعة (Hardware Solutions)</div>
-  <input type="text" id="fault-search" placeholder="ابحث بالموديل (مثال: iPhone 11, A51, Poco)..." oninput="renderFaults()" />
+  <input type="text" id="fault-search" placeholder="ابحث بالموديل (مثال: iPhone, A51, Poco, Redmi, Oppo)..." oninput="renderFaults()" />
   <div id="faults-list"></div>
 </div>
 
-<!-- 3. محلل الملتيميتر -->
 <div id="sec-meter" class="container hidden">
   <div class="title">محلل قراءات الملتيميتر (وضع الدايود)</div>
   <div class="sub">ضع المجس الأحمر على الأرضي (GND) والأسود على النقطة المراد فحصها:</div>
@@ -76,7 +73,6 @@
   <div id="meter-res"></div>
 </div>
 
-<!-- 4. دليل المخططات -->
 <div id="sec-schem" class="container hidden">
   <div class="title">دليل قراءة المخططات والقطع (SMD)</div>
   <div class="sub">مرجع سريع للتعرف على رموز المخطط وطريقة فحص كل قطعة:</div>
@@ -134,21 +130,30 @@ const TREES = [
         { val: "IMEI سليم لكن 'لا توجد خدمة'", desc: "تأكد من سلك الهوائي، ثم افحص تغذية مضخم الإشارة (PA) وخط RFFE." }
       ]}
     ]
+  },
+  {
+    title: "غياب الصوت أو المايك (No Audio / Mic)",
+    steps: [
+      { step: 1, title: "تحديد نوع العطل الصوتي", action: "جرب تسجيل الصوت وتشغيل نغمة الرنين واختبر سماعة المكالمات.", readings: [
+        { val: "غياب جميع الأصوات معاً (جرس + سماعة + مايك)", desc: "خلل في آيسي الصوت الرئيسي (Audio Codec IC) أو فصل في مسارات I2S بين المعالج وآيسي الصوت." },
+        { val: "الجرس فقط لا يعمل", desc: "افحص ممانعة نقاط الجرس، وافحص مكبر الصوت الخارجي (Speaker Amplifier PA) وملفات الحماية." }
+      ]}
+    ]
+  },
+  {
+    title: "تعطل الواي فاي والبلوتوث (Wi-Fi / BT Greyed Out)",
+    steps: [
+      { step: 1, title: "فحص عنوان MAC", action: "ادخل للإعدادات -> حول الهاتف وتحقق من عنوان Wi-Fi MAC.", readings: [
+        { val: "02:00:00:00:00:00 أو غير متوفر", desc: "آيسي الواي فاي (Wi-Fi IC) لا يستجيب: إما غياب تغذية 1.8V/3.3V عنه أو يحتاج إعادة شبلنة/تغيير." }
+      ]}
+    ]
   }
 ];
 
 const FAULTS = [
   { brand: "iPhone", model: "iPhone 11 / 12 / 13", fault: "لا يشحن أو يستنزف البطارية", ic: "Hydra IC (U3300)", sol: "فحص ممانعة خطوط الـ Hydra وتغيير الآيسي مع الانتباه لحرارة المعالج." },
   { brand: "iPhone", model: "iPhone X / XS / 11 Pro", fault: "ميت فجأة (شورت VDD_MAIN)", ic: "مكثفات الطبقات (Interposer)", sol: "فصل البوردتين، حقن 1.5V/2A على خط VDD_MAIN وتحديد المكثف المحروق." },
+  { brand: "iPhone", model: "iPhone 12 / 13 / 14", fault: "غياب الشبكة أو لا توجد خدمة", ic: "لحام البوردتين (Interposer)", sol: "فصل البوردتين وإعادة شبلنة الطبقة الوسطى (Reballing Interposer) بسبب السقوط." },
   { brand: "Samsung", model: "Galaxy A51 / A71 / M31", fault: "توقف على الشعار أو ميت تماماً", ic: "المعالج والرام (Exynos 9611)", sol: "رفع المعالج والرام، تنظيفهما، وإعادة الشبلنة (CPU Reballing)." },
   { brand: "Samsung", model: "Galaxy A12 / A32 / A52", fault: "غياب الإضاءة بعد الماء", ic: "Backlight IC + مسار LED_A", sol: "تعويض مسار الأنود المتآكل في كونيكتور الشاشة بسلك 0.02mm وتغيير الدايود." },
-  { brand: "Xiaomi", model: "Poco X3 Pro / Note 10 Pro", fault: "ميت تماماً أو شاشة بيضاء/رمادية", ic: "CPU (Snapdragon 860 / 732G)", sol: "إعادة شبلنة المعالج والرام (CPU Reballing) هو الحل الجذري." },
-  { brand: "Oppo / Realme", model: "A53 / A74 / C21", fault: "تحذير حرارة البطارية مرتفعة/منخفضة", ic: "مقاومة BAT_THERM (NTC)", sol: "فحص وتغيير المقاومة الحرارية (10K أو 47K) بجانب كونيكتور البطارية." }
-];
-
-const SCHEM = [
-  { sym: "C (Capacitor)", name: "المكثف", desc: "يركب على التوازي (طرف موجب وطرف أرضي).", test: "وضع الجرس: يعطي صوت من جهة واحدة فقط. إذا أعطى جرس من الجهتين فهو تالف (Short)." },
-  { sym: "R (Resistor)", name: "المقاومة", desc: "تركب على التوالي لتحديد التيار.", test: "وضع الأوم: تقيس قيمتها ومقارنتها بالمخطط. إذا أعطت OL يجب تعويضها بنفس القيمة." },
-  { sym: "L (Coil)", name: "الملف (Bobine)", desc: "يركب على التوالي لتمرير التيار أو رفع الفولت.", test: "وضع الجرس: يعطي جرس من الطرفين. إذا لم يعطِ جرس فهو مقطوع ويجب تغييره." },
-  { sym: "D (Diode)", name: "الدايود", desc: "يمرر التيار في اتجاه واحد فقط (به خط أبيض عند الكاثود).", test: "وضع الدايود: يعطي قراءة (0.150V - 0.600V) في اتجاه و OL في الاتجاه المعاكس." },
-    
+  
