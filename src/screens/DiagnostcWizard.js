@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { DIAGNOSTIC_TREES } from '../data/gsmDatabase';
 
 export default function DiagnosticWizard() {
@@ -11,8 +10,7 @@ export default function DiagnosticWizard() {
     return (
       <ScrollView style={styles.container}>
         <TouchableOpacity style={styles.backBtn} onPress={() => setSelectedFault(null)}>
-          <Ionicons name="arrow-forward" size={20} color="#00E676" />
-          <Text style={styles.backText}>الرجوع لقائمة الأعطال</Text>
+          <Text style={styles.backText}>➡️ الرجوع لقائمة الأعطال</Text>
         </TouchableOpacity>
 
         <Text style={styles.headerTitle}>{faultData.title}</Text>
@@ -50,9 +48,9 @@ export default function DiagnosticWizard() {
             style={styles.menuCard}
             onPress={() => setSelectedFault(key)}
           >
-            <Ionicons name={item.icon} size={28} color="#00E676" />
+            <Text style={styles.menuIcon}>⚡</Text>
             <Text style={styles.menuCardText}>{item.title}</Text>
-            <Ionicons name="chevron-back" size={22} color="#888" />
+            <Text style={styles.arrowText}>◀</Text>
           </TouchableOpacity>
         );
       })}
@@ -69,9 +67,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#1E1E1E', padding: 18, borderRadius: 12, marginBottom: 12,
     borderWidth: 1, borderColor: '#2C2C2C'
   },
+  menuIcon: { fontSize: 22 },
   menuCardText: { flex: 1, color: '#FFF', fontSize: 16, fontWeight: '600', textAlign: 'right', marginRight: 12 },
+  arrowText: { color: '#00E676', fontSize: 16 },
   backBtn: { flexDirection: 'row-reverse', alignItems: 'center', marginBottom: 16 },
-  backText: { color: '#00E676', fontSize: 16, marginRight: 6, fontWeight: 'bold' },
+  backText: { color: '#00E676', fontSize: 16, fontWeight: 'bold' },
   stepCard: { backgroundColor: '#1E1E1E', padding: 16, borderRadius: 12, marginBottom: 16, borderRightWidth: 4, borderRightColor: '#00E676' },
   stepBadge: { alignSelf: 'flex-end', backgroundColor: '#00E67622', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 6, marginBottom: 8 },
   stepBadgeText: { color: '#00E676', fontWeight: 'bold', fontSize: 12 },
@@ -81,4 +81,4 @@ const styles = StyleSheet.create({
   readingVal: { color: '#4FC3F7', fontWeight: 'bold', fontSize: 14, textAlign: 'right', marginBottom: 4 },
   readingDesc: { color: '#E0E0E0', fontSize: 13, textAlign: 'right', lineHeight: 20 }
 });
-      
+          
