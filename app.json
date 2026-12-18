@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "GSM Pro Lab",
+    "slug": "gsm-pro-lab",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.gsmpro.lab",
+      "versionCode": 1
+    }
+  }
+}
